@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Shortener</title>
+</head>
+<body>
+
+<h1>URL Analytics Dashboard</h1>
+
+<form action="/shorten" method="post">
+    <input type="text" name="originalUrl" placeholder="Enter URL">
+    <button type="submit">Shorten</button>
+</form>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Original URL</th>
+        <th>Short URL</th>
+        <th>Clicks</th>
+    </tr>
+
+    <tr th:each="url : ${urls}">
+        <td th:text="${url.id}"></td>
+        <td th:text="${url.originalUrl}"></td>
+        <td>
+            <a th:href="@{'/go/' + ${url.shortCode}}"
+               th:text="${url.shortCode}">
+            </a>
+        </td>
+        <td th:text="${url.clickCount}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>
